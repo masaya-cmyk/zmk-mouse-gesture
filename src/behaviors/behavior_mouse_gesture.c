@@ -109,6 +109,9 @@ static int on_keymap_binding_released(struct zmk_behavior_binding *binding,
 static const struct behavior_driver_api behavior_mouse_gesture_driver_api = {
     .binding_pressed = on_keymap_binding_pressed,
     .binding_released = on_keymap_binding_released,
+    #if IS_ENABLED(CONFIG_ZMK_BEHAVIOR_METADATA)
+        .get_parameter_metadata = zmk_behavior_get_empty_param_metadata, // ★これを追加
+    #endif // IS_ENABLED(CONFIG_ZMK_BEHAVIOR_METADATA)
 };
 
 #define MOUSE_GESTURE_INST(n)                                                  \
